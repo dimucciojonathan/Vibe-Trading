@@ -74,6 +74,59 @@
 </p>
 
 ## 📰 新闻
+
+- **2027-01-02** 📌 **[置顶常用对话，归档已完成的研究。](guides/cli-and-api.md#pin-or-archive-a-chat)** 在侧边栏直接置顶或归档聊天。连接同一服务器的 Desktop 和 Web 共享置顶与归档状态。归档后仍可搜索历史消息，也可以在「设置 → 已归档聊天」中查看和恢复。定时研究任务不受影响。 [`6ac73b10`](https://github.com/HKUDS/Vibe-Trading/commit/6ac73b1079d840cfbef350beabd9f9b969003ac5) · [`0f095f6e`](https://github.com/HKUDS/Vibe-Trading/commit/0f095f6ef85280e6556f3f32c544bead709efe64)
+  - **更可靠的回测结果。** 严格模式下，永续合约回测会拒绝缺失 K 线的行情快照，避免漏算资金费。做空成本计算会拒绝无效借券费率。月度和季度调仓也能正确处理从月末或季末附近开始的回测。 [#2679](https://github.com/HKUDS/Vibe-Trading/pull/2679) [`633e3ed6`](https://github.com/HKUDS/Vibe-Trading/commit/633e3ed699a9f398e81c5ef41a3d4a1d5b72da90) · [#2604](https://github.com/HKUDS/Vibe-Trading/pull/2604) [`31b6594a`](https://github.com/HKUDS/Vibe-Trading/commit/31b6594a5444e158b86c937e6f8de4e3fffaaf55) · [#2590](https://github.com/HKUDS/Vibe-Trading/pull/2590) [`428dd31d`](https://github.com/HKUDS/Vibe-Trading/commit/428dd31d56a588a0d847db3382f025ab0da7b4ae)
+  - **更准确的风险分析。** 当净值多次回到同一高点时，Risk X-Ray 从最后一次到达该高点的位置计算最大回撤起始时间。 [#2598](https://github.com/HKUDS/Vibe-Trading/pull/2598) [`76e8ace0`](https://github.com/HKUDS/Vibe-Trading/commit/76e8ace0d2f20be6b39fffc73dc8e58c58646d2e)
+  - **更顺畅的交易复盘。** 富途、东方财富流水中的分红记录即使缺少具体时间，也可以正常导入。交易日志和本地行情文件支持按日/月/年的顺序识别日期。 [#2657](https://github.com/HKUDS/Vibe-Trading/pull/2657) [`71e77922`](https://github.com/HKUDS/Vibe-Trading/commit/71e77922c3ad63179b68985d8c5729582176905c) · [#2658](https://github.com/HKUDS/Vibe-Trading/pull/2658) [`03b310e8`](https://github.com/HKUDS/Vibe-Trading/commit/03b310e837239037cf5d846a6164bfefd9a7d05d) · [#2696](https://github.com/HKUDS/Vibe-Trading/pull/2696) [`e379fdda`](https://github.com/HKUDS/Vibe-Trading/commit/e379fddaf2563d60464e13cda283c40b6319f440)
+  - **更可靠的研究工具。** Agent 可以直接获取交叉验证的训练集和测试集划分。读取 Excel 时明确提示预览中省略的行，读取 PDF 时指出无效页码。新闻重复导入时能识别不同时区表示的同一时刻。 [#2699](https://github.com/HKUDS/Vibe-Trading/pull/2699) [`0e30b93d`](https://github.com/HKUDS/Vibe-Trading/commit/0e30b93d01b1f50a282848a55e34dcfa56360bf3) · [#2681](https://github.com/HKUDS/Vibe-Trading/pull/2681) [`855be943`](https://github.com/HKUDS/Vibe-Trading/commit/855be9432f9804cef544ce79d286aab2f0be1feb) · [#2715](https://github.com/HKUDS/Vibe-Trading/pull/2715) [`693156fd`](https://github.com/HKUDS/Vibe-Trading/commit/693156fdb37e669e12a63dacecdedb65ac62860d) · [#2752](https://github.com/HKUDS/Vibe-Trading/pull/2752) [`4464c2ce`](https://github.com/HKUDS/Vibe-Trading/commit/4464c2ce2f411edf69a698128dbc17219cb150b1)
+  - **Desktop 与 CLI。** 优化欢迎页布局和实盘连接控制区，统一 Desktop 与项目版本号，修复 CLI 无法保存实盘运行参数的问题。 [`15bc1a9c`](https://github.com/HKUDS/Vibe-Trading/commit/15bc1a9ca0a58dc2acb5183aecd668401aa5cfde) · [`bac6fbf5`](https://github.com/HKUDS/Vibe-Trading/commit/bac6fbf52a7bd449185867c761838a1562ff6dce) · [`02b11448`](https://github.com/HKUDS/Vibe-Trading/commit/02b114487276a4de0f2fb71332b7ea4d08add6f8) · [#2647](https://github.com/HKUDS/Vibe-Trading/pull/2647) [`87890124`](https://github.com/HKUDS/Vibe-Trading/commit/878901247027dc0076a24f8f280a76441f7b7524)
+
+- **2027-01-01** 📊 **[用已下载的币安永续合约行情回测](agent/src/data_gateway/README.md#backtest-a-verified-binance-perpetual-download)。** 在「设置 → 历史数据存储」中，复制已完成的币安 USD-M 永续合约 1H 或 4H 下载任务的完整 ID。把 ID 发给 Agent，请它用这份数据回测 `BTC-USDT-PERP`。也可以在 `config.json` 中填写 `history_job_id` 和 `"source": "binance"`。合约列表、K 线周期和起止日期须与下载任务一致。 [#2753](https://github.com/HKUDS/Vibe-Trading/pull/2753)
+  - **用同一份行情复跑。** 回测会检查 K 线是否齐全，核验执行价、标记价和资金费结算记录，并在本次运行目录中保存快照。校验失败时停止运行，不会重新联网取数替换。该任务需单独使用，不能同时指定其他快照、外部基准或基本面数据。 [#2660](https://github.com/HKUDS/Vibe-Trading/issues/2660)
+  - **追溯行情来源。** 搜索合约时，系统会区分永续合约 `BTC-USDT-PERP` 和现货 `BTC-USDT`。同一页历史数据来自多家供应商时，导入研究面板的每一行都保留自己的来源。 [#2661](https://github.com/HKUDS/Vibe-Trading/issues/2661) · [#2719](https://github.com/HKUDS/Vibe-Trading/issues/2719)
+  - **看懂策略对比。** 盈亏比和盈利因子现在分开显示。假设两笔交易各赚 100 元，一笔亏 50 元。按单笔平均盈亏计算，盈亏比为 2（100 ÷ 50）。按累计盈亏计算，盈利因子为 4（200 ÷ 50）。 [#2592](https://github.com/HKUDS/Vibe-Trading/pull/2592) · [#2591](https://github.com/HKUDS/Vibe-Trading/issues/2591)
+  - **保留可用的回测指标。** 期权净值曲线走平时，夏普比率可能无法计算。API 会为该字段返回 `null`，期末资产、收益率和交易次数仍可查看。 [#2587](https://github.com/HKUDS/Vibe-Trading/issues/2587)
+  - **组合分析。** 绩效分析用二分查找匹配现金流所属区间。组合对称交叉验证（CSCV）只计算入选策略的排名。层次聚类配置支持用嵌套列表传入聚类合并记录。 [#2698](https://github.com/HKUDS/Vibe-Trading/pull/2698) · [#2700](https://github.com/HKUDS/Vibe-Trading/pull/2700) · [#2703](https://github.com/HKUDS/Vibe-Trading/pull/2703)
+  - **Agent 与文件处理。** Agent 提问后会跳过同一批次的剩余工具调用，等你回答后再决定下一步。长技能说明按工具的返回长度限制分页。编辑工作区文件和保存工具结果时保留原始换行符。
+    [#2751](https://github.com/HKUDS/Vibe-Trading/pull/2751) · [#2585](https://github.com/HKUDS/Vibe-Trading/issues/2585) · [#2729](https://github.com/HKUDS/Vibe-Trading/issues/2729) · [#2745](https://github.com/HKUDS/Vibe-Trading/pull/2745)
+  - **连接与本地文件保护。** Codex 流式请求拒绝跨源重定向。撤销连接前先校验待清理的缓存路径，CLI 查询运行记录和会话时限定在各自目录内。Bearer 令牌含非 ASCII 字符时，API 返回 401。消息渠道的本机回环例外仅接受直接填写的回环 IP 地址。 [#2624](https://github.com/HKUDS/Vibe-Trading/issues/2624) · [#2625](https://github.com/HKUDS/Vibe-Trading/issues/2625) · [#2680](https://github.com/HKUDS/Vibe-Trading/pull/2680) · [#2632](https://github.com/HKUDS/Vibe-Trading/pull/2632)
+
+- **2026-12-31** ⚡ **精简 Agent 研究流程，减少重复搜索和工具调用。** 缩短了系统提示词和工具、技能目录。各类研究任务的操作说明移入对应技能，按需加载。
+  - **减少反复核验。** 即使换了搜索词，Agent 也能识别重复结果。对比多家公司时，所需指标齐全后即可作答。用户要求交叉核验或同一指标的数据有冲突时，再查其他来源。
+  - **保留完整财报数据。** 取消财报的 200 列限制。Agent 和 MCP 支持按需展示指标，并在本地保存完整报表页，方便追问。
+  - **改进长对话和文件分析。** 压缩上下文时，保留当前问题和未读的工具结果。分析上传的交易流水和 TWAP 文件时，优先调用对应的复盘工具。
+  - **修正用量统计。** 流式响应末尾重复返回的 token 用量只计一次。
+  - 在豆包 Seed 2.1 Pro 的 [21 组配对实测](https://github.com/HKUDS/Vibe-Trading/pull/2744) 中，模型调用从 140 次降至 86 次。
+
+<details>
+<summary>更早的新闻</summary>
+
+- **2026-12-30** 📱 **在桌面端发起研究，[用手机接着聊](guides/cli-and-api.md#continue-on-your-phone)。** 在电脑上问「上个月组合回撤主要来自哪些持仓？」出门前拿起手机，打开同一段对话，接着问「如果去掉第一大重仓股，回撤会变多少？」
+  - **用自己的电脑就能配对。** 无需租服务器。保持电脑唤醒，两台设备连上同一个可信 Wi-Fi。在桌面端选择「设备 → 连接手机」，用手机扫码，[核对证书指纹](guides/cli-and-api.md#sharing-sessions-and-memory-across-devices)后，在三分钟内输入八位配对码。手机会获得包括交易操作在内的全部权限，请只配对可信设备。
+  - **看分析时，随手核对报告和持仓。** 在手机底部切到「报告」查看原文，或在「持仓」里点开标的看明细。切回「对话」时，长回答会停在刚才读到的位置。未发送的草稿只保留在当前设备上。
+  - **已有常开的服务器也能直接用。** 让[桌面端](guides/cli-and-api.md#connect-desktop)和手机浏览器连接同一个启用身份验证的 HTTPS 服务。桌面端可以直接打开远程工作区，无需在本机再启动一个实例。
+
+- **2026-12-29** 📊 **组合管理与交易复盘迎来 26 项更新。** 策略建议把一只股票的仓位调到 35%，但组合给它设了 25% 的上限。如果 ETF 已经贡献了 4% 的间接敞口，直接持仓最多占 21%，其中包含你已有的持股。现在可以从研究观点出发，算清楚能买多少股，成交后再回看每一步决策的影响。
+  - **看清实际持仓。** 合并主观投资观点和量化策略的目标仓位，穿透 ETF 已披露的持仓，找出重复敞口。对比跟踪同一基准的 ETF，查看哪些持仓仍缺数据。
+  - **比较调仓方案。** 保持不动、只投入新增现金，或在约束内调仓。把每手股数、账户限制和资金结算日算进去，逐项比较可交易股数、费用、换手率和剩余仓位偏差。
+  - **一起测算风险和现金需求。** 模拟股价、汇率、波动率和时间变化对股票与期权组合的影响，检查行业偏离和预估跟踪误差。打开 30 天或 90 天现金日历，区分应收与已到账款项，查看可用资金能否覆盖提款。
+  - **解释收益差异。** 分解组合相对基准的收益，沿着原始建议、手动调整、可行方案和成交记录，查看仓位、时机、成交价与费用各自带来的影响。
+  - **用影子账户重演一次决策。** 将个人交易流水与独立模拟账户对照，找到首次可观测的分歧，从相同起点只改一条规则重新模拟。证据不足的环节会明确标出。[试用只读组合复核](guides/portfolio-2026-12-27.md#start-with-one-decision)。
+
+- **2026-12-28** 🧠 **定性与定量融合研究（Quantamental Research）——从投资观点到可验证的交易策略，量化研究与模拟交易迎来 26 项更新。** 将定性分析与定量研究结合，把投资逻辑转化为交易规则，用历史数据验证，再用验证结果反过来检验最初的投资判断。
+  - **打通基本面研究与量化分析。** 将财报、业绩电话会、分析师预期和公司事件转化为可验证的量化信号。既可以从投资假设出发寻找数据支持，也可以从量化异常出发追查背后的原因，比较不同解释，随着新证据出现持续修正判断。
+  - **用自然语言构建和验证策略。** 描述投资逻辑，编辑生成的交易规则，查看每只股票的入选原因。构建历史股票池，进行多因子排序，仅使用当时可获得的信息回测策略。
+  - **自动挖掘因子与训练预测模型。** 在设定的研究预算内生成和验证因子表达式，识别重复信号，复用历史实验，比较不同模型版本。查看每次预测的特征贡献，监测模型漂移，设置滚动重训练计划。
+  - **从历史回测走向持续模拟交易。** 将同一版本的策略带入支持的模拟交易流程。多策略共享资金，合并相互抵消的交易需求，模拟实际成交约束，逐项核对持仓、现金、费用和收益。
+  - **从执行偏差中学习。** 定位回测与模拟交易首次出现分歧的时间和环节，回放订单与部分成交过程，并回到最初的研究证据，重新审视投资决策。[查看全部 26 项更新](guides/portfolio-2026-12-27.md#quantamental-research)。
+
+- **2026-12-27** 🔍 **23 项主观投资研究更新。** 让 Agent 跨季度跟踪一家公司，检验你的投资逻辑，并找出哪些变化会影响估值。
+  - **跨文档研究。** 对多期财报和业绩电话会提出同一组问题，对比管理层指引、分析师预期与实际业绩，每个回答都能回到原文核查。
+  - **检验投资逻辑。** 从投资观点或异常财务指标出发，比较不同解释，找出能够区分它们的下一项检验。新证据出现时，只复核受影响的判断。
+  - **看懂股价隐含的预期。** 反推当前股价对应的收入增速、毛利率或资本开支假设。用最新业绩更新 Excel 财务模型，滚动预测未来四个季度。
+  - **持续跟踪研究。** 跟踪公告修订、内部人交易、客户和供应商。选中图表区间或表格单元格向 Agent 提问，并为需要重新审视投资逻辑的变化设置组合提醒。[查看全部 23 项更新](guides/portfolio-2026-12-27.md)。
+
 - **2026-12-26** 📊 **公司研究与量化研究，24 项更新。** 现在可以对比同行财报，追踪业绩预告修正和年报措辞变化，核对报告引用，查看新财报和假设调整各自对估值的影响，复核原有投资判断。回测支持按估值折价调整仓位，也能用历史指数成分股和当时已公布的宏观数据复现论文策略、检验新增因子。对比新旧策略时，可分开查看回测、样本外测试和模拟交易表现，排查行情缺口和未来数据误用，检查起始日期、资金规模对结果的影响，逐笔核对决策时间和成交，验证导出报告。还可对比单个 AI 助手与团队的研究结果，检验事件预测，设置行情提醒、定时研究和持仓跟踪。[查看 10 项公司研究和 14 项量化研究更新](guides/research-2026-12-26.md)。
 
 - **2026-12-25** 🔎 **在图表上选一段行情，直接问 Agent。** 从对话切换到「研究工作台」，点开持仓标的，选中某天的收盘价或一段日期，就能生成提问草稿。面板可以拖到一起并排对照，工作台宽度也能调整。刷新页面前，切回原对话可恢复图表选区和研究证据。
@@ -86,9 +139,6 @@
   - **研究工作流与期权。** 在相关性分析中查看正负相关最强的标的组合。Desk 分开显示必需步骤进度、尝试次数和未完成项。期权实验室可按标的价格和隐含波动率查看到期前盈亏，以及相对基准策略的差额。
   - **成交、持仓和模拟回放。** 按成交原因、标的和买卖方向筛选回测交易，导出全部匹配记录。以 1×、2× 或 4× 速度回放模拟账户的历史净值和回撤。按账户或币种查找持仓，展开交易日志核对完整来源和版本编号。
   - **设置与文件。** 搜索设置名称可直接跳转。排队中的消息会显示附件名，导出的报告文件名包含版本和可用的标的代码。
-
-<details>
-<summary>更早的新闻</summary>
 
 - **2026-12-23** 🔎 **忘了对话标题，也能找回之前的分析。** 在侧栏或按 Ctrl+K（Mac 上按 ⌘K）搜索消息正文。进入长对话后，点击模型选择器旁的「跳转到问题」，输入关键词并按回车，就能定位到最近一次匹配的提问。
   - **对话中的日线图。** 取得完整且通过核验的日线数据后，图表会标明数据来源、起止日期和首尾收盘价。图中只展示所选区间，排除用于指标预热的数据和结束日期之后的行情。
