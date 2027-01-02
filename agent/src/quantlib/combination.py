@@ -393,6 +393,8 @@ def combine_factors(
         _check_panel(panel, f"panels[{name!r}]")
     _positive_int(rebalance, "rebalance")
     _positive_int(horizon, "horizon")
+    # Unsigned NumPy scalars would wrap a negative warm-up cutoff.
+    horizon = int(horizon)
     _positive_int(min_assets, "min_assets", minimum=2)
     _positive_int(min_periods, "min_periods", minimum=2)
     if window is not None:
@@ -480,6 +482,7 @@ def combine_factors(
         "standardize": bool(standardize),
         "window": window,
         "rebalance": rebalance,
+        "horizon": horizon,
         "n_factors": len(names),
         "n_observations": int(len(index)),
         "n_assets": int(len(columns)),
@@ -502,8 +505,8 @@ def combine_factors(
             "not the walk-forward weights used to build the composite",
             "composite is the weighted mean of available factors per row, "
             "renormalised by the available absolute weight",
-            f"weights are re-estimated every {rebalance} observation(s); set "
-            "rebalance to the holding horizon the strategy will use",
+            f"horizon={horizon} sets how many rows until a forward return is observable; "
+            f"rebalance={rebalance} sets how often weights are re-estimated",
         ],
     } if diagnostics else {}
 

@@ -84,3 +84,31 @@ def test_default_horizon_keeps_one_row_returns_unchanged():
     )
 
     pd.testing.assert_frame_equal(default.weights, explicit.weights)
+
+
+def test_unsigned_horizon_never_wraps_into_future_rows():
+    panels, forward = _panels(), _forward()
+    expected = combine_factors(panels, forward, method="ic", horizon=5).weights
+    assert expected.iloc[:24].isna().all().all()
+    for kind in (np.uint32, np.uint64):
+        with np.errstate(over="raise"):
+            actual = combine_factors(panels, forward, method="ic", horizon=kind(5))
+        pd.testing.assert_frame_equal(actual.weights, expected)
+
+
+def test_icir_observability_is_independent_of_rebalance_on_irregular_dates():
+    panels, forward = _panels(), _forward()
+    dates = pd.bdate_range("2024-01-01", periods=64).delete([3, 15, 25, 39])
+    for panel in (*panels.values(), forward):
+        panel.index = dates
+
+    def estimate(returns):
+        return combine_factors(panels, returns, method="icir", horizon=5, rebalance=4, min_periods=10)
+
+    result = estimate(forward)
+    assert result.diagnostics["horizon"] == 5
+    assert result.diagnostics["rebalance"] == 4
+    future = estimate(_with_b_perfect(panels, forward, slice(36, 40)))
+    known = estimate(_with_b_perfect(panels, forward, slice(35, 36)))
+    pd.testing.assert_series_equal(result.weights.iloc[40], future.weights.iloc[40])
+    assert result.weights.iloc[40]["b"] != known.weights.iloc[40]["b"]
